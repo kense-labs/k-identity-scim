@@ -1,6 +1,6 @@
 # k-identity-scim
 
-K0490 · 账户同步 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0490 · 账户同步 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 SCIM 2.0 账户同步与乐观并发控制：校验 externalId、ETag 版本一致性、幂等更新与停用状态迁移。
 
@@ -11,7 +11,7 @@ SCIM 2.0 账户同步与乐观并发控制：校验 externalId、ETag 版本一�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import identity_scim;`：
 
 ```sh
-k add kense-labs/k-identity-scim --version "^0.1.0"
+k add kense-labs/k-identity-scim --version "^0.1.1"
 k lock
 k audit
 ```
