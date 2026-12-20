@@ -1,4 +1,4 @@
-namespace core;
+namespace identity_scim_core;
 import std;
 
 fn hash_str(s: const u8[:]) -> u64 {

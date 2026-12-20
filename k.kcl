@@ -1,6 +1,6 @@
 package {
     name = "identity_scim"
-    version = "0.1.0"
+    version = "0.1.1"
     license = "MIT"
     edition = "2026"
     description = "K0490 K 账户同步 (网络服务 / 身份与授权)"

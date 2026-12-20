@@ -1,6 +1,6 @@
 namespace identity_scim;
 import std;
-import .internal.core;
+import .internal.identity_scim_core;
 
 struct ScimDirectory {
     ext_hashes: u64[16]  = [0; 16],
@@ -37,10 +37,10 @@ fn sync_user(
     set_active:   bool,
     expected_ver: i64,
 ) -> SyncResult {
-    if external_id.len == 0 || !core::valid_username(username) || expected_ver < 0 {
+    if external_id.len == 0 || !identity_scim_core::valid_username(username) || expected_ver < 0 {
         return SyncResult { ok: false, rc: 1, .. };
     }
-    let eh = core::hash_str(external_id);
+    let eh = identity_scim_core::hash_str(external_id);
     var idx: i64 = -1;
     for i in st.count {
         if st.ext_hashes[i] == eh { idx = i; break; }
