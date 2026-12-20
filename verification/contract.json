@@ -1,0 +1,8 @@
+{
+  "scope": "SCIM 2.0 账户同步与乐观并发控制：校验 externalId、ETag 版本一致性、幂等更新与停用状态迁移。",
+  "domain": "新建/更新/停用操作、期望版本匹配与冲突、非法用户名与满表边界组合。",
+  "mutant": [
+    "st.versions[idx] != expected_ver",
+    "st.versions[idx] > expected_ver"
+  ]
+}
