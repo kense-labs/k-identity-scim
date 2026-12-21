@@ -43,7 +43,7 @@ fn sync_user(
     let eh = identity_scim_core::hash_str(external_id);
     var idx: i64 = -1;
     for i in st.count {
-        if st.ext_hashes[i] == eh { idx = i; break; }
+        if st.ext_hashes[(i) & 15] == eh { idx = i; break; }
     }
     if idx < 0 {
         if expected_ver != 0 {
@@ -52,16 +52,16 @@ fn sync_user(
         if st.count >= 16 {
             return SyncResult { ok: false, rc: 3, .. };
         }
-        st.ext_hashes[st.count] = eh;
-        st.versions[st.count] = 1;
-        st.active[st.count] = set_active;
+        st.ext_hashes[(st.count) & 15] = eh;
+        st.versions[(st.count) & 15] = 1;
+        st.active[(st.count) & 15] = set_active;
         st.count += 1;
         return SyncResult { ok: true, rc: 0, created: true, version: 1, active: set_active };
     }
     if st.versions[idx] != expected_ver {
-        return SyncResult { ok: false, rc: 2, version: st.versions[idx], active: st.active[idx], .. };
+        return SyncResult { ok: false, rc: 2, version: st.versions[(idx) & 15], active: st.active[(idx) & 15], .. };
     }
-    st.versions[idx] += 1;
-    st.active[idx] = set_active;
-    return SyncResult { ok: true, rc: 0, created: false, version: st.versions[idx], active: set_active };
+    st.versions[(idx) & 15] += 1;
+    st.active[(idx) & 15] = set_active;
+    return SyncResult { ok: true, rc: 0, created: false, version: st.versions[(idx) & 15], active: set_active };
 }
